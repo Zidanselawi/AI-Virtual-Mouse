@@ -1,19 +1,19 @@
-# AI Virtual Mouse
+# AI Virtual Mouse — Hand Gesture-Based Computer Interaction
 
-A real-time computer vision project that enables touch-free mouse control through hand gestures captured by a webcam.
-
-The system uses MediaPipe hand tracking to detect hand landmarks and interpret finger gestures, while OpenCV processes and displays the camera feed.
+A real-time computer vision application that enables touch-free mouse control using hand gestures captured through a webcam. The system combines **MediaPipe hand tracking**, **OpenCV**, and **AutoPy** to translate finger movements into mouse pointer movement and click actions.
 
 ## Features
 
 - Real-time hand landmark detection and tracking.
-- Index-finger movement to control the mouse pointer.
-- Index and middle finger gesture to activate clicking.
-- Coordinate mapping between the camera frame and screen dimensions.
-- Pointer smoothing for more controlled movement.
-- On-screen hand annotations and FPS display.
+- Index-finger movement for mouse pointer control.
+- Index and middle finger gestures for click interaction.
+- Distance-based click detection using fingertip positions.
+- Camera-to-screen coordinate mapping.
+- Pointer smoothing for more stable movement.
+- Hand landmark and interaction-area visualization.
+- Real-time FPS display.
 
-## Technologies
+## Technology Stack
 
 - Python
 - OpenCV
@@ -26,7 +26,9 @@ The system uses MediaPipe hand tracking to detect hand landmarks and interpret f
 ```text
 AI-Virtual-Mouse/
 ├── AiVirtualMouseProject.py
-└── HandTrackingModule.py
+├── HandTrackingModule.py
+├── requirements.txt
+└── .gitignore
 ```
 
 ## Installation
@@ -38,40 +40,80 @@ AI-Virtual-Mouse/
    cd AI-Virtual-Mouse
    ```
 
-2. (Optional) Create and activate a virtual environment.
+2. Create and activate a virtual environment:
 
-3. Install dependencies:
+   **Windows (PowerShell):**
+
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   ```
+
+   **macOS / Linux:**
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. Install the required packages:
 
    ```bash
    pip install -r requirements.txt
    ```
 
+4. Make sure your webcam is connected and allow the application to access it. The application also requires permission to control the system mouse.
+
 ## Usage
 
-Run the virtual mouse application:
+Start the virtual mouse application:
 
 ```bash
 python AiVirtualMouseProject.py
 ```
 
-Allow webcam access when prompted. Keep your hand visible in the camera frame.
+Keep your hand visible within the webcam frame and use the gestures below to interact with the pointer.
 
-### Gesture Controls
+## Gesture Controls
 
-| Gesture | Action |
+| Hand Gesture | Action |
 |---|---|
-| Index finger raised | Move the mouse pointer |
+| Index finger raised while middle finger is down | Move the mouse pointer |
 | Index and middle fingers raised | Enter clicking mode |
-| Bring index and middle fingertips close together | Perform a mouse click |
+| Bring the index and middle fingertips close together | Perform a mouse click |
+
+## Project Components
+
+### AiVirtualMouseProject.py
+
+Main application responsible for:
+
+- Capturing webcam frames.
+- Reading hand landmarks and finger states.
+- Mapping index-finger coordinates to screen coordinates.
+- Applying pointer smoothing.
+- Detecting click gestures and sending mouse actions through AutoPy.
+- Displaying the camera feed and FPS.
+
+### HandTrackingModule.py
+
+Reusable hand-tracking module built with MediaPipe and OpenCV. The `handDetector` class provides methods for:
+
+- Detecting and drawing hand landmarks with `findHands()`.
+- Extracting landmark positions and hand bounding boxes with `findPosition()`.
+- Identifying raised fingers with `fingersUp()`.
+- Measuring the distance between landmarks with `findDistance()`.
+
+The module also includes a webcam-based hand-tracking demonstration.
 
 ## How It Works
 
 1. OpenCV captures frames from the webcam.
-2. MediaPipe detects the hand and extracts its landmarks.
-3. Finger positions are interpreted to identify gestures.
-4. The index fingertip coordinates are mapped to screen coordinates.
-5. Pointer smoothing helps create more stable movement.
-6. AutoPy sends mouse movement and click actions to the operating system.
+2. MediaPipe processes each frame and detects hand landmarks.
+3. Finger positions are analyzed to determine the active gesture.
+4. The index fingertip position is mapped from the camera interaction area to screen coordinates.
+5. Smoothing is applied to pointer movement.
+6. AutoPy sends the corresponding mouse movement or click action to the operating system.
 
 ## Author
 
